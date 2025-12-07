@@ -1,0 +1,68 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    /* Imagen de fondo de un árbol de Navidad */
+    background: url('https://images.unsplash.com/photo-1512389148560-f1c5c4e9d3d3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w0MDcxMzV8MHwxfHNlYXJjaHwyMHx8Y2hyaXN0bWFzJTIwdHJlZXxlbnwwfHx8fDE3MDMxMjQ3Mjl8MA&ixlib=rb-4.0.3&q=80&w=1080') no-repeat center center/cover;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* backdrop-filter: blur(3px); */ /* Deshabilitado para que el fondo del árbol sea más claro si se desea */
+    overflow: hidden; /* Asegura que los emojis no causen barras de scroll */
+    position: relative; /* Necesario para posicionar el snow-container */
+}
+
+/* Estilo para el contenedor de emojis de nieve */
+#snow-container {
+    position: absolute; /* Posicionamiento absoluto para que cubra todo el body */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Permite hacer clic a través de los emojis al contenido debajo */
+    z-index: 1; /* Asegura que los emojis estén por encima del fondo */
+    overflow: hidden;
+}
+
+/* Estilo para cada emoji individual */
+.snow-emoji {
+    position: absolute;
+    font-size: 10em; /* Tamaño de los emojis */
+    opacity: 0; /* Inicialmente invisibles */
+    animation-name: fall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    z-index: 2; /* Para que estén por encima de snow-container */
+}
+
+/* Animación de caída */
+@keyframes fall {
+    0% {
+        transform: translateY(-100px); /* Empieza fuera de la pantalla por arriba */
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh); /* Termina fuera de la pantalla por abajo */
+        opacity: 0;
+    }
+}
+
+/* Estilo para el mensaje central */
+#mensaje {
+    background: rgba(255, 255, 255, 0.85); /* Fondo blanco semitransparente */
+    padding: 35px 40px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    font-size: 2rem;
+    max-width: 600px;
+    z-index: 10; /* Asegura que el mensaje esté por encima de los emojis */
+    position: relative; /* Necesario para z-index */
+}
